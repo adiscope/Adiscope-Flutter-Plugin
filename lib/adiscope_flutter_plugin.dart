@@ -34,6 +34,11 @@ class AdiscopeFlutterPlugin {
     return AdiscopeFlutterPluginPlatform.instance.setRewardedCheckParam(param);
   }
 
+  /// Metadata settings (Android only, iOS returns false)
+  Future<bool?> setMetadata(String data) {
+    return AdiscopeFlutterPluginPlatform.instance.setMetadata(data);
+  }
+
   /// Check initialize
   Future<bool?> isInitialized() {
     return AdiscopeFlutterPluginPlatform.instance.isInitialized();

@@ -94,6 +94,11 @@ class MockAdiscopeFlutterPluginPlatform
   }
 
   @override
+  Future<bool?> setMetadata(String data) {
+    throw UnimplementedError();
+  }
+
+  @override
   Future<bool?> setVolumeOff(bool isOn) {
     throw UnimplementedError();
   }

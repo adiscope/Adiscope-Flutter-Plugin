@@ -92,6 +92,10 @@ class AdiscopeFlutterPlugin: FlutterPlugin, MethodCallHandler, ActivityAware, Ad
       var param = call.argument("param") as? String ?: ""
       AdiscopeSdk.setRewardedCheckParam(param);
       result.success(true)
+    } else if (call.method == "setMetadata") {
+      var data = call.argument("data") as? String ?: ""
+      AdiscopeSdk.setMetadata(data)
+      result.success(true)
     } else if (call.method == "isInitialized") {
       var returnResult = AdiscopeSdk.isInitialize()
       result.success(returnResult)

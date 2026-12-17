@@ -50,6 +50,13 @@ class MethodChannelAdiscopeFlutterPlugin extends AdiscopeFlutterPluginPlatform {
   }
 
   @override
+  Future<bool?> setMetadata(String data) async {
+    final result = await methodChannel
+        .invokeMethod<bool>('setMetadata', <String, dynamic>{"data": data});
+    return result;
+  }
+
+  @override
   Future<bool?> isInitialized() async {
     final result = await methodChannel.invokeMethod<bool>('isInitialized');
     return result;

@@ -73,6 +73,8 @@ public class AdiscopeFlutterPlugin: NSObject, FlutterPlugin, AdiscopeDelegate {
         }
       }
       result(false)
+    case "setMetadata":
+      result(false)
     case "isInitialized":
       result(AdiscopeInterface.sharedInstance().isInitialized())
     case "getSDKVersion":

@@ -44,6 +44,10 @@ abstract class AdiscopeFlutterPluginPlatform extends PlatformInterface {
     throw UnimplementedError('setRewardedCheckParam() has not been implemented.');
   }
 
+  Future<bool?> setMetadata(String data) {
+    throw UnimplementedError('setMetadata() has not been implemented.');
+  }
+
   Future<bool?> isInitialized() {
     throw UnimplementedError('isInitialized() has not been implemented.');
   }

@@ -1,3 +1,12 @@
+## 5.6.1
+### Android
+- 네트워크 SDK 업데이트
+  - mobvista: 17.1.51 → `17.2.31`
+  - unityads: 4.16.6 → `4.22.0`
+  - tnkpub: 7.25.05 → `7.25.19`
+- MAX ironsource 비더 제거
+  - 프로젝트 `build.gradle`에서 `https://android-sdk.is.com` maven 주소 삭제 가능
+
 ## 5.6.0
 ### Android
 - 오퍼월 V2 가로모드 지원

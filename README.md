@@ -1,12 +1,12 @@
 # Adiscope Flutter Plugin
-[![GitHub package.json version](https://img.shields.io/badge/Flutter-5.6.0-blue)](./CHANGELOG.md)
-[![GitHub package.json version](https://img.shields.io/badge/Android-5.6.0-blue)](https://github.com/adiscope/Adiscope-Android-Sample)
+[![GitHub package.json version](https://img.shields.io/badge/Flutter-5.6.1-blue)](./CHANGELOG.md)
+[![GitHub package.json version](https://img.shields.io/badge/Android-5.6.1-blue)](https://github.com/adiscope/Adiscope-Android-Sample)
 [![GitHub package.json version](https://img.shields.io/badge/iOS-5.6.0-blue)](https://github.com/adiscope/Adiscope-iOS-Sample)
-[![GitHub package.json version](https://img.shields.io/badge/Unity-5.6.0-blue)](https://github.com/adiscope/Adiscope-Unity-UPM)
+[![GitHub package.json version](https://img.shields.io/badge/Unity-5.6.1-blue)](https://github.com/adiscope/Adiscope-Unity-UPM)
 [![GitHub package.json version](https://img.shields.io/badge/ReactNative-5.3.0-blue)](https://www.npmjs.com/package/@adiscope.ad/adiscope-react-native)
 
 - Android Target API Level : 31+
-- Android Minimum API Level : 21
+- Android Minimum API Level : 23
 - iOS Minimum Version : 13.0
 - Xcode Minimum Version : Xcode 16.0
 <details>
@@ -22,17 +22,17 @@
 | Chartboost          | 9.14.0          | 9.11.0       |
 | DT Exchange         | 8.4.7           | 8.4.6        |
 | InMobi              | 11.5.0          | 11.5.0       |
-| Ironsource          | 9.6.0           | 9.4.0.0      |
+| Ironsource          | -               | 9.4.0.0      |
 | Liftoff(Vungle)     | 7.7.8           | 7.7.2        |
 | Line                | 3000.0.1        | 3.0.1        |
 | Meta(Fan)           | 6.21.0          | 6.21.1       |
-| Mintegral(Mobvista) | 17.1.51         | 8.1.3        |
+| Mintegral(Mobvista) | 17.2.31         | 8.1.3        |
 | Moloco              | 4.8.0           | 4.5.1        |
 | Ogury               | 6.2.2           | 5.2.1        |
 | Pangle              | 8.1.0.5         | 8.2.1.0      |
 | Pubmatic            | 5.4.1           | 5.1.0        |
-| TNKPub              | 7.25.05         | 1.25         |
-| Unity Ads           | 4.16.6          | 4.16.5       |
+| TNKPub              | 7.25.19         | 1.25         |
+| Unity Ads           | 4.22.0          | 4.16.5       |
 | Verve               | 3.8.1           | -            |
 
 > 기존 gms SDK 사용중인 퍼블리셔는 admob 혹은 max 어댑터 사용 시 25버전으로 마이그레이션 필요 [(관련 문서)](https://developers.google.com/admob/android/migration?hl=en)
@@ -83,7 +83,7 @@ flutter pub add adiscope_flutter_plugin
 
 #### B. Specific version Installation
 ```ruby
-flutter pub add adiscope_flutter_plugin:5.6.0
+flutter pub add adiscope_flutter_plugin:5.6.1
 ```
 - 프로젝트의 IDE루트 경로에서 터미널을 열고 위과 같이 특정 버전을 추가로 실행하여 플러그인을 설치    
 <br/><br/><br/>
@@ -110,7 +110,6 @@ allprojects {
 		maven { url "https://artifactory.bidmachine.io/bidmachine" }                                  // max 연동 시 추가
 		maven { url "https://maven.ogury.co" }                                                        // max 연동 시 추가
         maven { url "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" } // max 연동 시 추가
-		maven { url "https://android-sdk.is.com" }                                                    // max 연동 시 추가
         maven { url "https://repo.pubmatic.com/artifactory/public-repos" }                            // max 연동 시 추가
         maven { url "https://verve.jfrog.io/artifactory/verve-gradle-release" }                       // max 연동 시 추가
         maven { url "https://artifact.bytedance.com/repository/pangle" }                              // max 혹은 pangle 연동 시 추가
@@ -121,7 +120,7 @@ allprojects {
 ```
 - Adiscope SDK는 Maven Central에 배포
 - 프로젝트 파일 내에 {projectroot}/android/build.gradle 파일에 `maven` 추가
-- max를 연동 시 6개를 추가하고, chartboost를 연동 시 1개를 추가
+- max를 연동 시 5개를 추가하고, chartboost를 연동 시 1개를 추가
 <br/>
 
 ##### 나. Setup Module Gradle
@@ -137,7 +136,7 @@ android {
     }
 }
 dependencies {
-    implementation platform("com.nps.adiscope:adiscope-bom:5.6.0")
+    implementation platform("com.nps.adiscope:adiscope-bom:5.6.1")
     implementation 'com.nps.adiscope:adiscopeCore'
     implementation 'com.nps.adiscope:adiscopeAndroid'
     implementation 'com.nps.adiscope:adiscopeLuckyEvent'
@@ -786,7 +785,16 @@ Future<void> setRewardedCheckParam(String param) async {
 - param은 Base64 Encoded(UTF8)를 처리 후 1000자내로 설정
 <br/>
 
-#### D. Volume
+#### D. Set Metadata (Android 전용)
+```dart
+Future<void> setMetadata(String data) async {
+    await _adiscopeFlutterPlugin.setMetadata(data);
+}
+```
+- 담당자와 협의된 매체만 사용 (5.6.1 이상)
+<br/>
+
+#### E. Volume
 ```dart
 Future<void> setVolumeOff() async {
     bool isOff = true;  // Ad Sound Off
